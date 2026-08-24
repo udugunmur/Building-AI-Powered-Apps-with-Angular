@@ -1,118 +1,117 @@
-# Table of Contents / Tabla de Contenidos
+# Tabla de Contenidos
 
 ## Building AI-Powered Apps with Angular: Hands-on guide to creating agentic Angular apps with Google AI and Gemini models
 
 ---
 
-### Part I: Foundations of AI-Driven Angular Development
+### Parte 1: Primeros Principios de la IA (Part 1: AI First Principles)
 
-#### [Chapter 1: The AI Paradigm Shift in Modern Angular](book/01-ai-paradigm-shift-in-modern-angular.md)
-- Modern Angular Evolution: Signals, Zoneless Change Detection, Resource APIs, and Vite Build Engine
-- Understanding Generative AI & Google Gemini Models (Gemini 2.5 Pro, 2.5 Flash, 2.0 Flash, Gemini Nano)
-- Authentication, API Keys & Environment Configuration Strategies
-- Initializing the Project & Installing the Google Gen AI SDK (`@google/genai` & `@google/generative-ai`)
-- Architecture of an AI-First Angular Application
-- Hands-on Exercise: First Prompt Execution via Angular Service
-- Summary & Self-Assessment
+#### Capítulo 1: IA para Desarrolladores Frontend (Chapter 1: AI for Frontend Developers)
+- Fundamentos de aprendizaje automático (Machine Learning)
+- Comprensión de redes neuronales y aprendizaje profundo (Deep Learning)
+- Introducción a los modelos de lenguaje de gran tamaño (LLMs)
+- Resumen
 
-#### [Chapter 2: Connecting Angular to Gemini: Core Integrations & Streaming](book/02-connecting-angular-to-gemini-streaming.md)
-- Building the Core `GeminiService` with Angular Dependency Injection (`inject()`)
-- Real-Time Streaming AI Responses with `generateContentStream` & RxJS / Signal Adapters
-- Reactive UI State Management with Angular Signals (`signal`, `computed`, `effect`)
-- Implementing Smooth Typing Effects and Markdown Rendering
-- Error Handling, Rate Limiting, and Retry Mechanisms
-- Hands-on Exercise: Building a Streaming Conversational Chatbot Component
-- Summary & Self-Assessment
+#### Capítulo 2: Primeros Pasos con Google Gemini (Chapter 2: Getting Started with Google Gemini)
+- Requisitos técnicos
+- Qué es Google Gemini
+- Exploración de la API de Gemini y el SDK de GenAI
+- Rendimiento y consumo
+- Resumen
 
-#### [Chapter 3: Multimodal Interactions with Angular](book/03-multimodal-interactions-with-angular.md)
-- Foundations of Gemini Multimodal Processing (Images, Video, Audio, PDFs)
-- Creating Angular Media Upload Pipelines (Drag-and-Drop, WebCam Capture, Audio Recording)
-- Binary Data Conversion to Base64 Inline Parts for Gemini
-- Visual Inspection & Image Analysis Assistant
-- Audio Transcription and Voice Query Processing
-- Hands-on Exercise: Building an Intelligent Multimodal Inspector
-- Summary & Self-Assessment
+#### Capítulo 3: Trabajo con Prompts (Chapter 3: Working with Prompts)
+- Introducción al diseño de prompts (Prompt Design)
+- Exploración de herramientas y configuraciones de prompts
+- Resumen
 
 ---
 
-### Part II: Agentic Architectures & Advanced Capabilities
+### Parte 2: Integración de IA en Angular (Part 2: Integrating AI into Angular)
 
-#### [Chapter 4: Structured Output & Schema Enforcement with Zod and TypeScript](book/04-structured-output-and-schema-enforcement.md)
-- Eliminating Hallucinations: JSON Mode and Gemini `responseSchema`
-- Defining Strict Schemas with Zod and TypeScript Interfaces
-- Type-Safe Angular Reactive Form Auto-Filling & Data Extraction
-- Generating Dynamic UI Components and Tables from Structured LLM Data
-- Validating and Sanitizing AI Outputs in the Angular Pipeline
-- Hands-on Exercise: Intelligent Invoice & Resume Data Parser
-- Summary & Self-Assessment
+#### Capítulo 4: Construcción de una UI en Angular con Google Gemini (Chapter 4: Building a UI in Angular with Google Gemini)
+- Creación de un proyecto moderno en Angular
+- Uso de Signal Forms
+- Inyección de dependencias en Angular
+- Prompts multimodales
+- Resumen
 
-#### [Chapter 5: Function Calling & Tool Use: Building Autonomous Agents](book/05-function-calling-and-tool-use.md)
-- Agentic Design Patterns: Moving from Chatbots to Autonomous Decision Makers
-- Declaring Client-Side Function Declarations for Gemini
-- The Agent Execution Loop: Model Call -> Tool Execution in Angular Service -> Final Model Synthesis
-- Registering Dynamic Tools: Weather, Database Queries, Calculation, UI Navigation
-- Hands-on Exercise: Building an Interactive Autonomous Dashboard Agent
-- Summary & Self-Assessment
+#### Capítulo 5: Creación de Imágenes con Gemini (Chapter 5: Creating Images with Gemini)
+- Creación del panel de control (Dashboard)
+- Trabajo con Signal Forms
+- Creación del servicio de imágenes de Gemini
+- Entornos y proveedores funcionales (Functional Providers)
+- Optimización para escala y rendimiento
+- Resumen
 
-#### [Chapter 6: Memory, Context & Conversation Management](book/06-memory-context-and-conversation-management.md)
-- Managing Conversation History and Multi-Turn Chats
-- Short-Term Memory vs Long-Term Persistent Storage (IndexedDB, LocalStorage, Firestore)
-- Context Window Optimization: Conversation Summarization & Sliding Window Pruning
-- Session Management with Angular Signal Stores
-- Hands-on Exercise: Persistent Multi-Session AI Workspace
-- Summary & Self-Assessment
+#### Capítulo 6: Producción y Gestión de Vídeos con Modelos Veo (Chapter 6: Producing and Managing Videos with Veo Models)
+- Generación de vídeos con Veo
+- Construcción de un panel de control de vídeo
+- Implementación de generación de imagen a vídeo (Image-to-Video)
+- Construcción de un gestor de vídeos
+- Resumen
 
 ---
 
-### Part III: Advanced AI Patterns & Enterprise Architecture
+### Parte 3: Construcción de Aplicaciones de IA con Angular y Genkit (Part 3: Building AI Apps with Angular and Genkit)
 
-#### [Chapter 7: Retrieval-Augmented Generation (RAG) in Angular](book/07-rag-in-angular.md)
-- Fundamentals of Vector Embeddings with `text-embedding-004`
-- Chunking Strategies and Document Ingestion in Angular
-- In-Browser Vector Search vs Remote Vector Databases (Firebase / Cloud SQL / Pinecone)
-- Cosine Similarity & Client-Side Semantic Retrieval
-- Grounding AI Responses to Custom Documentation and Knowledge Bases
-- Hands-on Exercise: Building an In-Browser Document Q&A Assistant
-- Summary & Self-Assessment
+#### Capítulo 7: Guía de Inicio Rápido de Gemini con Renderizado del Lado del Servidor en Angular (SSR) (Chapter 7: Gemini QuickStart with Angular Server-Side Rendering)
+- Introducción al Renderizado del Lado del Servidor en Angular (SSR)
+- Inicialización del proyecto Angular SSR
+- Definición de rutas
+- Creación y prueba de una ruta de Express
+- Creación de un endpoint de API con Genkit
+- Resumen
 
-#### [Chapter 8: Multi-Agent Orchestration & Workflow Automation](book/08-multi-agent-orchestration.md)
-- Multi-Agent Systems: Planner, Researcher, Coder, and Critic Architectures
-- Orchestrating Sequential and Parallel Agent Workflows in Angular
-- State Synchronization across Multiple Agents with Angular Signals
-- Human-in-the-Loop (HITL) Interventions & Approval Gates
-- Hands-on Exercise: Automated Research & Content Writing Agent Team
-- Summary & Self-Assessment
+#### Capítulo 8: Construcción de un Servidor MCP con Node, Genkit y Angular (Chapter 8: Building an MCP with Node, Genkit, and Angular)
+- Comprensión del Model Context Protocol (MCP)
+- Exploración de capacidades y negociación de MCP
+- Construcción de un servidor MCP con Node.js, Express y Genkit
+- Uso de MCP Inspector para probar nuestro servidor MCP
+- Integración del frontend de Angular con el backend MCP
+- Cumplimiento de estándares y mejores prácticas de MCP
+- Resumen
 
-#### [Chapter 9: Edge AI & Local Gemini Nano with Angular](book/09-edge-ai-and-gemini-nano.md)
-- Introduction to On-Device AI with Chrome Built-in AI (`window.ai` / Prompt API)
-- Offline-First AI Capabilities with Gemini Nano
-- Hybrid AI Routing: Smart Fallback between Local Nano and Cloud Gemini
-- Zero-Latency UI Enhancements: Real-time Proofreading, Sentiment, and Summarization
-- Hands-on Exercise: Privacy-Preserving On-Device Note Assistant
-- Summary & Self-Assessment
+#### Capítulo 9: Implementación de Búsqueda Vectorial con RAG y Firestore (Chapter 9: Implementing Vector Search with RAG and Firestore)
+- Comprensión de RAG (Generación Aumentada por Recuperación)
+- Construcción de una base de conocimiento con Firestore para tu aplicación Angular
+- Implementación de búsqueda vectorial con Genkit y Firestore
+- Resumen
+
+#### Capítulo 10: Estrategias Inteligentes de Manejo y Almacenamiento de Datos (Chapter 10: Smart Data Handling and Storage Strategies)
+- Elección de la base de datos adecuada: SQL vs NoSQL
+- Modelado de datos para aplicaciones de IA
+- Implementación de estrategias de almacenamiento de datos
+- Resumen
 
 ---
 
-### Part IV: Production, Testing & Full-Featured Capstone Projects
+### Parte 4: Del Prototipo a la Producción (Part 4: From Prototype to Production)
 
-#### [Chapter 10: Security, Guardrails & Production Deployment](book/10-security-guardrails-and-production.md)
-- API Key Protection Strategies: Backend Proxies, Angular SSR & Firebase AI Logic
-- Mitigating Prompt Injections, Jailbreaks, and Output Safety Filters
-- Performance Optimization: Response Caching, Debouncing, and Token Budgeting
-- Telemetry, Latency Tracking, and AI Observability
-- Deploying to Google Cloud Run, Firebase App Hosting, and Vercel
-- Summary & Self-Assessment
+#### Capítulo 11: Estrategias Blindadas de Pruebas y Depuración (Chapter 11: Bulletproof Testing and Debugging Strategies)
+- Fundamentos de pruebas para aplicaciones de IA
+- Pruebas de tus funcionalidades de IA
+- Pruebas de extremo a extremo (End-to-End / E2E) para flujos de trabajo impulsados por IA
+- Resumen
 
-#### [Chapter 11: Capstone Project 1 — SmartDesk: Autonomous Support & Operations Desk](book/11-capstone-smartdesk-agent.md)
-- Project Architecture & Requirements
-- Autonomous Ticket Categorization, Priority Triage & Routing
-- Integrating RAG for Policy Lookup and Tool Calling for Actions (Refunds, Escalations)
-- Real-Time Activity Feed & Human-in-the-Loop Review Dashboard
-- Complete Implementation Walkthrough & Code Review
+#### Capítulo 12: Manejo de Errores, Seguridad y Depuración (Chapter 12: Error Handling, Security and Debugging)
+- Gestión segura de claves de API
+- Defensa contra Cross-Site Scripting (XSS)
+- Validación de prompts mediante formularios de Angular
+- Implementación de defensa CSRF
+- Política de Seguridad de Contenido (CSP - Content Security Policy)
+- Manejo de errores HTTP 429 (Too Many Requests / Demasiadas Peticiones)
+- Protección de tus rutas
+- Auditorías, depuración y bucles de retroalimentación de usuarios
+- Resumen
 
-#### [Chapter 12: Capstone Project 2 — OmniStudio: Multimodal Content Creation Suite](book/12-capstone-omnistudio-content-suite.md)
-- Project Architecture & Design Vision
-- Collaborative Multi-Agent Content Pipeline (Idea -> Outline -> Draft -> Critique -> Media)
-- Multimodal Asset Generation & Live Markdown/Code Previewing
-- Exporting to Production Channels & State Persistence
-- Complete Implementation Walkthrough & Code Review
+#### Capítulo 13: Despliegue de tu Aplicación Impulsada por IA en la Nube (Chapter 13: Deploying Your AI-Powered App to the Cloud)
+- Creación de un proyecto Angular SSR
+- Configuración del proyecto para despliegue
+- Publicación de tu código en GitHub
+- Despliegue en Vercel
+- Resumen
+
+#### Capítulo 14: Desbloquea tus Beneficios Exclusivos (Chapter 14: Unlock Your Exclusive Benefits)
+- Desbloquea los beneficios gratuitos de este libro en 3 sencillos pasos
+- Otros libros que te pueden interesar
+- Índice analítico
