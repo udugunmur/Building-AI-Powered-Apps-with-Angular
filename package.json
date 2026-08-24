@@ -1,0 +1,24 @@
+{
+  "name": "building-ai-powered-apps-with-angular",
+  "version": "1.0.0",
+  "description": "Code and curriculum companion for Building AI-Powered Apps with Angular: Hands-on guide to creating agentic Angular apps with Google AI and Gemini models",
+  "scripts": {
+    "start": "npm --prefix apps/ai-angular-showcase start",
+    "build": "npm --prefix apps/ai-angular-showcase run build",
+    "install:all": "npm --prefix apps/ai-angular-showcase install"
+  },
+  "keywords": [
+    "angular",
+    "google-ai",
+    "gemini",
+    "signals",
+    "agents",
+    "agentic-ai",
+    "multimodal",
+    "function-calling",
+    "rag",
+    "gemini-2.5"
+  ],
+  "author": "Building AI-Powered Apps with Angular Contributors",
+  "license": "MIT"
+}
