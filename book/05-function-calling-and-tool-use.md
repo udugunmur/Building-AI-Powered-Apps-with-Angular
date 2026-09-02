@@ -1,35 +1,35 @@
-# Chapter 5: Function Calling & Tool Use: Building Autonomous Agents
+# Capítulo 5: Llamadas a funciones y uso de herramientas: Construcción de agentes autónomos
 
-## Technical Requirements
-- Angular 19+ Signal Services
-- Google Gen AI SDK Function Calling / Tools declarations
+## Requisitos técnicos
+- Servicios con Signals de Angular 19+
+- Declaraciones de Llamadas a Funciones / Herramientas del SDK de Google Gen AI
 
 ---
 
-## 5.1 The Agent Execution Loop
+## 5.1 El bucle de ejecución del agente
 
-An **Agentic** system differs from a standard chatbot because it possesses agency: it can observe the environment, choose tools, execute them, and use the results to fulfill user goals.
+Un sistema **Agéntico** se diferencia de un chatbot estándar porque posee capacidad de acción: puede observar el entorno, elegir herramientas, ejecutarlas y utilizar los resultados para cumplir los objetivos del usuario.
 
 ```
-┌──────────────┐     User Query      ┌──────────────┐
-│  Angular UI  │ ──────────────────> │ Gemini Model │
+┌──────────────┐ Consulta de Usuario ┌──────────────┐
+│  UI Angular  │ ──────────────────> │ Modelo Gemini│
 └──────────────┘                     └──────┬───────┘
-                                            │ Function Call Request
+                                            │ Petición de Llamada a Función
                                             ▼
-┌──────────────┐   Execute Action    ┌──────────────┐
-│ Angular App  │ <────────────────── │ Tool Registry│
-│  State/APIs  │ ──────────────────> │  Dispatcher  │
-└──────────────┘   Execution Output  └──────┬───────┘
-                                            │ Function Response
+┌──────────────┐  Ejecutar Acción    ┌──────────────┐
+│  App Angular │ <────────────────── │ Registro de  │
+│ Estados/APIs │ ──────────────────> │ Herramientas │
+└──────────────┘ Salida de Ejecución └──────┬───────┘
+                                            │ Respuesta de la Función
                                             ▼
-┌──────────────┐     Final Output    ┌──────────────┐
-│  Angular UI  │ <────────────────── │ Gemini Model │
+┌──────────────┐   Salida Final      ┌──────────────┐
+│  UI Angular  │ <────────────────── │ Modelo Gemini│
 └──────────────┘                     └──────────────┘
 ```
 
 ---
 
-## 5.2 Defining Angular Client-Side Tools
+## 5.2 Definición de herramientas del lado del cliente en Angular
 
 ```typescript
 export interface ClientTool {
@@ -44,12 +44,12 @@ export interface ClientTool {
 }
 ```
 
-Example tool: Querying dashboard metrics or modifying UI state:
+Ejemplo de herramienta: Consultar métricas del panel de control o modificar el estado de la interfaz:
 
 ```typescript
 export const updateDashboardFilterTool: ClientTool = {
   name: 'updateDashboardFilter',
-  description: 'Applies time-range and category filters to the Angular dashboard',
+  description: 'Aplica filtros de rango temporal y categoría al panel de control de Angular',
   parameters: {
     type: 'OBJECT',
     properties: {
@@ -59,7 +59,7 @@ export const updateDashboardFilterTool: ClientTool = {
     required: ['dateRange']
   },
   execute: (args) => {
-    // Directly mutate Angular Signal Store or state
+    // Mutar directamente el Signal Store o el estado de Angular
     return { success: true, appliedFilters: args };
   }
 };

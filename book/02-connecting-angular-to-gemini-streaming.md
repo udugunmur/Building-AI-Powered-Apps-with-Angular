@@ -1,15 +1,15 @@
-# Chapter 2: Connecting Angular to Gemini: Core Integrations & Streaming
+# Capítulo 2: Conectando Angular con Gemini: Integraciones principales y Streaming
 
-## Technical Requirements
-- Angular 19+ standalone application
-- `@google/genai` or `@google/generative-ai`
-- Markdown parser (`marked` or lightweight custom sanitizer)
+## Requisitos técnicos
+- Aplicación independiente (standalone) de Angular 19+
+- `@google/genai` o `@google/generative-ai`
+- Analizador de Markdown (`marked` o un sanitizador personalizado ligero)
 
 ---
 
-## 2.1 Building the Core `GeminiService`
+## 2.1 Construcción del servicio principal `GeminiService`
 
-To provide robust, injectable AI access across the entire Angular application, we create a centralized `GeminiService`.
+Para proporcionar un acceso a la IA robusto e inyectable en toda la aplicación Angular, creamos un servicio centralizado `GeminiService`.
 
 ```typescript
 import { Injectable, signal } from '@angular/core';
@@ -82,9 +82,9 @@ export class GeminiService {
 
 ---
 
-## 2.2 Streaming AI Responses with Angular Signals
+## 2.2 Transmisión (Streaming) de respuestas de IA con Signals de Angular
 
-Streaming eliminates user wait times by rendering tokens in real-time as they are emitted by Gemini.
+El streaming elimina los tiempos de espera del usuario al renderizar tokens en tiempo real a medida que son emitidos por Gemini.
 
 ```typescript
 import { Component, signal, inject } from '@angular/core';
@@ -98,7 +98,7 @@ import { GeminiService, ChatMessage } from '../../core/services/gemini.service';
       <div class="messages">
         @for (msg of messages(); track msg.id) {
           <div class="message" [class.user]="msg.role === 'user'" [class.model]="msg.role === 'model'">
-            <strong>{{ msg.role === 'user' ? 'You' : 'Gemini' }}:</strong>
+            <strong>{{ msg.role === 'user' ? 'Tú' : 'Gemini' }}:</strong>
             <p>{{ msg.content }}</p>
             @if (msg.isStreaming) { <span class="typing-cursor">▌</span> }
           </div>
@@ -106,8 +106,8 @@ import { GeminiService, ChatMessage } from '../../core/services/gemini.service';
       </div>
 
       <div class="input-row">
-        <input #inputField (keyup.enter)="sendMessage(inputField.value); inputField.value = ''" placeholder="Type a message..." />
-        <button (click)="sendMessage(inputField.value); inputField.value = ''">Send</button>
+        <input #inputField (keyup.enter)="sendMessage(inputField.value); inputField.value = ''" placeholder="Escribe un mensaje..." />
+        <button (click)="sendMessage(inputField.value); inputField.value = ''">Enviar</button>
       </div>
     </div>
   `
@@ -160,7 +160,7 @@ export class StreamingChatComponent {
 
 ---
 
-## 2.3 Error Handling, Retries & Fallbacks
-- Automatic backoff on HTTP 429 (Rate Limits).
-- Local fallback simulation when no API key is provided during offline development.
-- Graceful stream abort handling using `AbortController`.
+## 2.3 Manejo de errores, reintentos y alternativas (Fallbacks)
+- Retroceso exponencial automático ante errores HTTP 429 (Límites de tasa / Rate Limits).
+- Simulación de respuesta alternativa local cuando no se proporciona clave de API durante el desarrollo sin conexión.
+- Cancelación controlada de transmisiones mediante `AbortController`.

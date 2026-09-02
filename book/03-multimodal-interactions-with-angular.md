@@ -1,22 +1,22 @@
-# Chapter 3: Multimodal Interactions with Angular
+# Capítulo 3: Interacciones multimodales con Angular
 
-## Technical Requirements
-- Angular 19+ standalone components
-- Browser MediaDevices API (Camera / Microphone)
-- Base64 binary serialization utilities
+## Requisitos técnicos
+- Componentes independientes (standalone) de Angular 19+
+- API MediaDevices del navegador (Cámara / Micrófono)
+- Utilidades de serialización binaria a Base64
 
 ---
 
-## 3.1 Understanding Multimodal Ingestion in Gemini
+## 3.1 Comprensión de la ingesta multimodal en Gemini
 
-Gemini natively understands and fuses diverse modalities including high-resolution images, video clips, audio tracks, and PDF documents.
+Gemini comprende y fusiona de forma nativa diversas modalidades, incluidas imágenes de alta resolución, clips de video, pistas de audio y documentos PDF.
 
-In web applications, images and files are converted into `inlineData` parts:
+En aplicaciones web, las imágenes y los archivos se convierten en partes `inlineData`:
 
 ```typescript
 export interface InlineDataPart {
   inlineData: {
-    data: string; // Base64 encoded string without data:image/png;base64, prefix
+    data: string; // Cadena codificada en Base64 sin el prefijo data:image/png;base64,
     mimeType: string;
   };
 }
@@ -24,7 +24,7 @@ export interface InlineDataPart {
 
 ---
 
-## 3.2 Building a Drag-and-Drop Image Inspector Component
+## 3.2 Construcción de un componente de inspección de imágenes de arrastrar y soltar (Drag & Drop)
 
 ```typescript
 import { Component, signal, inject } from '@angular/core';
@@ -37,21 +37,21 @@ import { GeminiService } from '../../core/services/gemini.service';
     <div class="inspector-card">
       <div class="upload-zone" (drop)="onDrop($event)" (dragover)="$event.preventDefault()">
         @if (imagePreview()) {
-          <img [src]="imagePreview()" alt="Preview" class="preview-img"/>
+          <img [src]="imagePreview()" alt="Vista previa" class="preview-img"/>
         } @else {
-          <p>Drag & drop an image or click to upload</p>
+          <p>Arrastra y suelta una imagen o haz clic para subir</p>
         }
         <input type="file" (change)="onFileSelected($event)" accept="image/*" />
       </div>
 
       <div class="analysis-panel">
         <button (click)="analyzeImage()" [disabled]="!imageBase64() || isAnalyzing()">
-          {{ isAnalyzing() ? 'Analyzing with Gemini Vision...' : 'Analyze Image' }}
+          {{ isAnalyzing() ? 'Analizando con Gemini Vision...' : 'Analizar Imagen' }}
         </button>
 
         @if (analysisResult()) {
           <div class="result-box">
-            <h4>Vision Inspection Insights:</h4>
+            <h4>Resultados de la inspección visual:</h4>
             <p>{{ analysisResult() }}</p>
           </div>
         }
@@ -86,7 +86,7 @@ export class MultimodalInspectorComponent {
     reader.onload = () => {
       const fullDataUrl = reader.result as string;
       this.imagePreview.set(fullDataUrl);
-      const base64Data = fullDataUrl.split(',')[1];
+      const base64Data = fullDataUrl.split(''+''+,+''+'')[1];
       this.imageBase64.set(base64Data);
     };
     reader.readAsDataURL(file);
@@ -97,11 +97,11 @@ export class MultimodalInspectorComponent {
     this.isAnalyzing.set(true);
 
     try {
-      const prompt = 'Inspect this image thoroughly. Identify objects, defects, text, and provide structured insights.';
+      const prompt = 'Inspecciona esta imagen a fondo. Identifica objetos, defectos, texto y proporciona información estructurada.';
       const res = await this.gemini.generateMultimodal(prompt, this.imageBase64()!, this.mimeType());
       this.analysisResult.set(res);
     } catch (err: any) {
-      this.analysisResult.set(`Analysis error: ${err.message}`);
+      this.analysisResult.set(`Error de análisis: ${err.message}`);
     } finally {
       this.isAnalyzing.set(false);
     }
@@ -111,6 +111,6 @@ export class MultimodalInspectorComponent {
 
 ---
 
-## 3.3 Processing PDFs and Documents
+## 3.3 Procesamiento de PDFs y documentos
 
-Gemini can digest multi-page PDF documents natively by passing `application/pdf` in `inlineData`, enabling instant document summarization, contract auditing, and table extraction directly from client files.
+Gemini puede procesar documentos PDF de múltiples páginas de forma nativa pasando `application/pdf` en `inlineData`, lo que permite el resumen instantáneo de documentos, la auditoría de contratos y la extracción de tablas directamente desde los archivos del cliente.

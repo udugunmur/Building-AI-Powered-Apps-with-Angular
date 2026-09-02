@@ -1,23 +1,23 @@
-# Chapter 9: Edge AI & Local Gemini Nano with Angular
+# Capítulo 9: IA en el dispositivo (Edge AI) y Gemini Nano local con Angular
 
-## Technical Requirements
-- Modern Chromium browser supporting Chrome Built-in AI / Prompt API (`window.ai` or `window.model`)
-- Fallback cloud routing via `@google/genai`
-
----
-
-## 9.1 The Promise of On-Device AI
-
-Running small language models directly on the client machine offers:
-- **Zero Latency**: No network hops or queue delays.
-- **Total Privacy**: Sensitive user data never leaves the device.
-- **Zero API Costs**: Runs entirely on the user's local NPU/GPU/CPU.
-- **Offline Capability**: Functions completely without internet access.
+## Requisitos técnicos
+- Navegador Chromium moderno compatible con las APIs de IA integradas de Chrome / Prompt API (`window.ai` o `window.model`)
+- Enrutamiento alternativo en la nube mediante `@google/genai`
 
 ---
 
-## 9.2 Hybrid Routing Strategy
+## 9.1 La promesa de la IA en el dispositivo
 
-An intelligent Angular service checks for local model availability:
-1. If `window.ai` is available and the task is low-complexity (e.g. proofreading, keyword tagging, sentiment), route to **Gemini Nano**.
-2. If complex reasoning, multimodal analysis, or tool execution is needed, route to **Cloud Gemini 2.5 Flash / Pro**.
+Ejecutar modelos de lenguaje pequeños directamente en la máquina cliente ofrece:
+- **Latencia cero**: Sin saltos de red ni demoras de cola.
+- **Privacidad total**: Los datos sensibles del usuario nunca abandonan el dispositivo.
+- **Costes de API nulos**: Se ejecuta íntegramente en la NPU/GPU/CPU local del usuario.
+- **Capacidad sin conexión**: Funciona completamente sin acceso a Internet.
+
+---
+
+## 9.2 Estrategia de enrutamiento híbrido
+
+Un servicio inteligente de Angular comprueba la disponibilidad del modelo local:
+1. Si `window.ai` está disponible y la tarea es de baja complejidad (ej. corrección de textos, etiquetado de palabras clave, análisis de sentimiento), se enruta a **Gemini Nano**.
+2. Si se requiere razonamiento complejo, análisis multimodal o ejecución de herramientas, se enruta a **Cloud Gemini 2.5 Flash / Pro**.

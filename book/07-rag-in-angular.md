@@ -1,35 +1,35 @@
-# Chapter 7: Retrieval-Augmented Generation (RAG) in Angular
+# Capítulo 7: Generación Aumentada por Recuperación (RAG) en Angular
 
-## Technical Requirements
-- Google GenAI Embedding API (`text-embedding-004`)
-- Vector Similarity Math (Cosine similarity in TypeScript)
-- Client-side chunking and indexing utilities
-
----
-
-## 7.1 Architecture of Client-Side RAG
-
-```
-[Knowledge Documents]
-        │
-        ▼ (Chunking)
-[Text Chunks: 250-500 tokens]
-        │
-        ▼ (Embeddings: text-embedding-004)
-[Vector Index in Memory / IndexedDB]
-        │
-User Query ──> [Query Embedding] ──> [Cosine Similarity Search] ──> [Top K Chunks]
-                                                                         │
-                                                                         ▼
-                                     [Gemini Model with Grounding Context]
-                                                                         │
-                                                                         ▼
-                                                                  [Grounded Answer]
-```
+## Requisitos técnicos
+- API de Embeddings de Google GenAI (`text-embedding-004`)
+- Cálculo de similitud vectorial (Similitud coseno en TypeScript)
+- Utilidades de fragmentación (chunking) e indexación del lado del cliente
 
 ---
 
-## 7.2 In-Browser Vector Embeddings & Similarity Search
+## 7.1 Arquitectura de RAG del lado del cliente
+
+```
+[Documentos de Conocimiento]
+         │
+         ▼ (Fragmentación / Chunking)
+[Fragmentos de Texto: 250-500 tokens]
+         │
+         ▼ (Embeddings: text-embedding-004)
+[Índice Vectorial en Memoria / IndexedDB]
+         │
+Consulta del Usuario ──> [Embedding de Consulta] ──> [Búsqueda por Similitud Coseno] ──> [Top K Fragmentos]
+                                                                                               │
+                                                                                               ▼
+                                                       [Modelo Gemini con Contexto Fundamentado]
+                                                                                               │
+                                                                                               ▼
+                                                                                   [Respuesta Fundamentada]
+```
+
+---
+
+## 7.2 Embeddings vectoriales y búsqueda por similitud en el navegador
 
 ```typescript
 export function cosineSimilarity(vecA: number[], vecB: number[]): number {

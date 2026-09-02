@@ -1,22 +1,22 @@
-# Chapter 6: Memory, Context & Conversation Management
+# Capítulo 6: Gestión de memoria, contexto y conversaciones
 
-## Technical Requirements
-- Angular 19+ Signal Stores / Services
-- Browser Storage (IndexedDB / LocalStorage)
-
----
-
-## 6.1 Short-Term vs Long-Term Agentic Memory
-
-1. **Short-Term Working Memory**: The active token window containing recent turns of conversation and temporary tool invocation results.
-2. **Episodic Long-Term Memory**: Persistent history stored in IndexedDB or Firestore, indexed by session ID and tagged with conversation topics.
-3. **Semantic Memory**: Knowledge embeddings retrieved via RAG when relevant.
+## Requisitos técnicos
+- Signal Stores / Servicios de Angular 19+
+- Almacenamiento del navegador (IndexedDB / LocalStorage)
 
 ---
 
-## 6.2 Context Window Compaction & Sliding Windows
+## 6.1 Memoria de trabajo a corto plazo vs. Memoria agéntica a largo plazo
 
-As conversations expand, token limits and API costs increase. We implement an automated compaction strategy:
+1. **Memoria de trabajo a corto plazo**: La ventana activa de tokens que contiene los turnos recientes de conversación y los resultados temporales de invocación de herramientas.
+2. **Memoria episódica a largo plazo**: Historial persistente almacenado en IndexedDB o Firestore, indexado por ID de sesión y etiquetado con los temas de la conversación.
+3. **Memoria semántica**: Embeddings de conocimiento recuperados mediante RAG cuando resultan pertinentes.
+
+---
+
+## 6.2 Compactación de ventana de contexto y ventanas deslizantes
+
+A medida que las conversaciones se expanden, los límites de tokens y los costes de API se incrementan. Implementamos una estrategia de compactación automatizada:
 
 ```typescript
 export function compactHistory(messages: ChatMessage[], maxTurns = 10): ChatMessage[] {
@@ -25,7 +25,7 @@ export function compactHistory(messages: ChatMessage[], maxTurns = 10): ChatMess
   const systemSummary: ChatMessage = {
     id: 'summary',
     role: 'system',
-    content: `[Previous conversation summary]: User previously discussed invoice items and requested dashboard metric updates.`,
+    content: `[Resumen de conversación previa]: El usuario discutió previamente artículos de facturas y solicitó actualizaciones en las métricas del panel de control.`,
     timestamp: new Date()
   };
   return [systemSummary, ...recent];

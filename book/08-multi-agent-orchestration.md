@@ -1,49 +1,49 @@
-# Chapter 8: Multi-Agent Orchestration & Workflow Automation
+# Capítulo 8: Orquestación multiagente y automatización de flujos de trabajo
 
-## Technical Requirements
-- Angular 19+ Signal Services
-- Multi-Role Prompting & System Instructions
-- Step-by-Step Agent State Machines
+## Requisitos técnicos
+- Servicios con Signals de Angular 19+
+- Prompting para múltiples roles e instrucciones del sistema
+- Máquinas de estado de agentes paso a paso
 
 ---
 
-## 8.1 Multi-Agent Architecture: Planner, Researcher, Coder, Critic
+## 8.1 Arquitectura multiagente: Planificador, Investigador, Desarrollador, Crítico
 
 ```
                        ┌─────────────────────────┐
-                       │  User Goal / Objective  │
+                       │  Objetivo del Usuario   │
                        └────────────┬────────────┘
                                     │
                                     ▼
                        ┌─────────────────────────┐
-                       │      Planner Agent      │
-                       │ (Decomposes task items) │
+                       │   Agente Planificador   │
+                       │(Descompone tareas/ítems)│
                        └────────────┬────────────┘
                                     │
               ┌─────────────────────┴─────────────────────┐
               │                                           │
               ▼                                           ▼
 ┌───────────────────────────┐               ┌───────────────────────────┐
-│     Researcher Agent      │               │        Coder Agent        │
-│   (Retrieves knowledge)   │               │   (Synthesizes solution)  │
+│    Agente Investigador    │               │    Agente Desarrollador   │
+│ (Recupera conocimiento)   │               │   (Sintetiza la solución) │
 └─────────────┬─────────────┘               └─────────────┬─────────────┘
               │                                           │
               └─────────────────────┬─────────────────────┘
                                     │
                                     ▼
                        ┌─────────────────────────┐
-                       │      Critic Agent       │
-                       │   (Validates Quality)   │
+                       │      Agente Crítico     │
+                       │   (Valida la Calidad)   │
                        └────────────┬────────────┘
                                     │
                                     ▼
                        ┌─────────────────────────┐
-                       │ Human Approval / Finish │
+                       │ Aprobación Humana / Fin │
                        └─────────────────────────┘
 ```
 
 ---
 
-## 8.2 Implementing Human-In-The-Loop (HITL) in Angular
+## 8.2 Implementación de Intervención Humana (Human-In-The-Loop - HITL) en Angular
 
-Human-in-the-loop workflows pause agent execution at critical decision checkpoints, rendering an interactive approval dialog in Angular before destructive or high-impact actions occur.
+Los flujos de trabajo con intervención humana (*human-in-the-loop*) pausan la ejecución del agente en puntos de decisión críticos, presentando un diálogo interactivo de aprobación en Angular antes de que se ejecuten acciones destructivas o de alto impacto.

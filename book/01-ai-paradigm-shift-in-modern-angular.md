@@ -1,16 +1,16 @@
-# Chapter 1: The AI Paradigm Shift in Modern Angular
+# Capítulo 1: El cambio de paradigma de la IA en Angular moderno
 
-## Technical Requirements
-- Node.js version 20 LTS or 22+
-- Angular CLI version 19+ (`npm install -g @angular/cli`)
-- A valid Google AI Studio API Key ([Get one here](https://aistudio.google.com/))
-- IDE: Visual Studio Code with the Angular Language Service extension
+## Requisitos técnicos
+- Node.js versión 20 LTS o 22+
+- Angular CLI versión 19+ (`npm install -g @angular/cli`)
+- Una clave de API válida de Google AI Studio ([Obtén una aquí](https://aistudio.google.com/))
+- IDE: Visual Studio Code con la extensión Angular Language Service
 
 ---
 
-## 1.1 Modern Angular Evolution: Signals, Zoneless, and Resource APIs
+## 1.1 Evolución del Angular moderno: Signals, Zoneless y APIs Resource
 
-Modern Angular represents a dramatic architectural evolution focused on reactivity, performance, and developer ergonomics. The introduction of fine-grained reactivity via **Signals** (`signal()`, `computed()`, `effect()`), the move towards **Zoneless change detection**, and the asynchronous **Resource API** provide the ideal foundation for AI-native applications.
+Angular moderno representa una evolución arquitectónica dramática centrada en la reactividad, el rendimiento y la ergonomía del desarrollador. La introducción de la reactividad granular a través de **Signals** (`signal()`, `computed()`, `effect()`), la transición hacia la **detección de cambios Zoneless** y la **API Resource** asíncrona proporcionan la base ideal para aplicaciones nativas de IA.
 
 ```typescript
 import { Component, signal, computed, inject } from '@angular/core';
@@ -34,66 +34,66 @@ export class AiStatusComponent {
 
 ---
 
-## 1.2 Understanding Generative AI & Google Gemini Models
+## 1.2 Comprensión de la IA generativa y los modelos Google Gemini
 
-Google's Gemini model family is architected natively for multimodal reasoning and agentic workflows:
+La familia de modelos Gemini de Google está diseñada de forma nativa para el razonamiento multimodal y los flujos de trabajo agénticos:
 
-- **Gemini 2.5 Pro**: Designed for complex reasoning, multi-step problem solving, and large context windows (up to 2M tokens).
-- **Gemini 2.5 Flash / 2.0 Flash**: Ultra-fast, lightweight, highly cost-effective, optimized for sub-second streaming and tool calling.
-- **Gemini Nano**: On-device model running locally in supported browsers via the Chrome Built-in AI APIs.
+- **Gemini 2.5 Pro**: Diseñado para razonamiento complejo, resolución de problemas en múltiples pasos y ventanas de contexto extensas (hasta 2M de tokens).
+- **Gemini 2.5 Flash / 2.0 Flash**: Ultrarrápido, ligero, altamente rentable, optimizado para streaming en fracciones de segundo y llamadas a herramientas (tool calling).
+- **Gemini Nano**: Modelo local en el dispositivo que se ejecuta en navegadores compatibles mediante las APIs de IA integradas de Chrome (Chrome Built-in AI).
 
 ---
 
-## 1.3 Setting Up Your Angular Workspace & Google Gen AI SDK
+## 1.3 Configuración de tu espacio de trabajo de Angular y el SDK de Google Gen AI
 
-### Installing Dependencies
-Install the official Google GenAI SDK:
+### Instalación de dependencias
+Instala el SDK oficial de Google GenAI:
 
 ```bash
 npm install @google/genai
-# or alternative legacy package:
+# o el paquete heredado alternativo:
 npm install @google/generative-ai
 ```
 
-### Environment Configuration Strategy
-Create an environment definition in `src/environments/environment.ts`:
+### Estrategia de configuración del entorno
+Crea una definición de entorno en `src/environments/environment.ts`:
 
 ```typescript
 export const environment = {
   production: false,
-  geminiApiKey: '', // Set via runtime injection or local storage in demo mode
+  geminiApiKey: '', // Configurar mediante inyección en tiempo de ejecución o almacenamiento local en modo de demostración
   defaultModel: 'gemini-2.5-flash'
 };
 ```
 
 ---
 
-## 1.4 Architecture of an AI-First Angular App
+## 1.4 Arquitectura de una aplicación Angular orientada a IA (AI-First)
 
 ```
 ┌──────────────────────────────────────────────────────────┐
-│                   Angular UI Layer                       │
-│  (Signals, Modern Control Flow @if/@for, Standalone)     │
+│                   Capa de UI de Angular                  │
+│  (Signals, Flujo de Control Moderno @if/@for, Standalone)│
 └────────────────────────────┬─────────────────────────────┘
                              │
 ┌────────────────────────────▼─────────────────────────────┐
-│                 Core AI Services Layer                   │
-│   • GeminiService (Streaming, Token Counter, Prompts)    │
-│   • ToolRegistryService (Function Calling Registry)      │
-│   • SessionMemoryService (Context Window, Storage)       │
+│             Capa de Servicios Principales de IA          │
+│   • GeminiService (Streaming, Contador de Tokens, Prompts)│
+│   • ToolRegistryService (Registro de Llamadas a Funciones)│
+│   • SessionMemoryService (Ventana de Contexto, Almacén)  │
 └────────────────────────────┬─────────────────────────────┘
                              │
 ┌────────────────────────────▼─────────────────────────────┐
-│               Google Generative AI SDK                   │
+│               SDK de Google Generative AI                │
 │        (@google/genai -> Gemini 2.5 Pro / Flash)         │
 └──────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 1.5 Hands-on Exercise: Your First Prompt Execution
+## 1.5 Ejercicio práctico: Tu primera ejecución de un prompt
 
-Create a simple `PromptRunnerComponent` using Angular 19 signals to trigger a prompt:
+Crea un componente `PromptRunnerComponent` sencillo utilizando signals de Angular 19 para activar un prompt:
 
 ```typescript
 import { Component, signal, inject } from '@angular/core';
@@ -106,9 +106,9 @@ import { GeminiService } from '../../core/services/gemini.service';
   imports: [FormsModule],
   template: `
     <div class="prompt-box">
-      <textarea [(ngModel)]="prompt" placeholder="Ask Gemini anything..."></textarea>
+      <textarea [(ngModel)]="prompt" placeholder="Pregunta lo que sea a Gemini..."></textarea>
       <button (click)="execute()" [disabled]="isLoading()">
-        @if (isLoading()) { Thinking... } @else { Send Prompt }
+        @if (isLoading()) { Pensando... } @else { Enviar Prompt }
       </button>
 
       @if (response()) {
@@ -120,7 +120,7 @@ import { GeminiService } from '../../core/services/gemini.service';
 export class PromptRunnerComponent {
   private gemini = inject(GeminiService);
   
-  prompt = signal<string>('Explain Angular signals in 2 sentences.');
+  prompt = signal<string>('Explica los signals de Angular en 2 oraciones.');
   response = signal<string>('');
   isLoading = signal<boolean>(false);
 
@@ -140,7 +140,7 @@ export class PromptRunnerComponent {
 
 ---
 
-## 1.6 Summary & Key Takeaways
-- Angular's modern signal-based reactivity matches the asynchronous, stream-oriented nature of LLMs.
-- Google Gemini provides industry-leading multimodal reasoning, fast streaming latency, and native function calling.
-- Always isolate AI interactions within dedicated Angular services to ensure testability and clean separation of concerns.
+## 1.6 Resumen y puntos clave
+- La reactividad moderna basada en signals de Angular se adapta de forma natural al carácter asíncrono y orientado a flujos (streams) de los LLMs.
+- Google Gemini ofrece un razonamiento multimodal líder en la industria, baja latencia en streaming y llamadas nativas a funciones.
+- Aísla siempre las interacciones de IA dentro de servicios de Angular dedicados para garantizar la capacidad de prueba y una separación limpia de responsabilidades.

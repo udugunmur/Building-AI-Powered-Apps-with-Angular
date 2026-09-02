@@ -1,17 +1,17 @@
-# Chapter 4: Structured Output & Schema Enforcement with Zod and TypeScript
+# Capítulo 4: Salida estructurada y validación de esquemas con Zod y TypeScript
 
-## Technical Requirements
-- Angular 19+ Reactive Forms (`ReactiveFormsModule`)
-- `zod` for runtime schema definition and validation
-- Google Gen AI SDK JSON response schema support
+## Requisitos técnicos
+- Formularios reactivos de Angular 19+ (`ReactiveFormsModule`)
+- `zod` para definición y validación de esquemas en tiempo de ejecución
+- Soporte de esquema de respuesta JSON en el SDK de Google Gen AI
 
 ---
 
-## 4.1 Eliminating Hallucinations with Guaranteed JSON Schemas
+## 4.1 Eliminación de alucinaciones con esquemas JSON garantizados
 
-Traditional prompt engineering requesting "Please return valid JSON" often results in malformed strings, unwanted markdown ticks (````json ... ````), or missing fields.
+La ingeniería de prompts tradicional que solicita "Por favor devuelve JSON válido" a menudo produce cadenas mal formadas, delimitadores de markdown no deseados (````json ... ````) o campos faltantes.
 
-Gemini supports **Strict Structured Outputs** where the model's token decoding is mathematically constrained by a JSON Schema.
+Gemini admite **Salidas Estructuradas Estrictas** (Strict Structured Outputs) donde la decodificación de tokens del modelo está matemáticamente restringida por un esquema JSON.
 
 ```typescript
 import { Type } from '@google/genai';
@@ -45,15 +45,15 @@ export const InvoiceSchema = {
 
 ---
 
-## 4.2 Auto-Populating Angular Reactive Forms
+## 4.2 Autocompletado de formularios reactivos en Angular
 
-Using structured outputs, an unstructured text receipt or invoice image can instantly auto-populate typed Angular form controls:
+Mediante salidas estructuradas, un recibo de texto no estructurado o una imagen de factura puede completar automáticamente y al instante los controles de formulario tipados de Angular:
 
 ```typescript
 import { Component, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { GeminiService } from '../../core/services/gemini.service';
-import { InvoiceSchema } from './invoice.schema';
+import { InvoiceSchema } from '.\+/invoice.schema\;
 
 @Component({
   selector: 'app-smart-invoice-form',
@@ -61,8 +61,8 @@ import { InvoiceSchema } from './invoice.schema';
   imports: [ReactiveFormsModule],
   template: `
     <form [formGroup]="form">
-      <input formControlName="vendorName" placeholder="Vendor" />
-      <input formControlName="invoiceNumber" placeholder="Invoice #" />
+      <input formControlName="vendorName" placeholder="Proveedor" />
+      <input formControlName="invoiceNumber" placeholder="Nº de Factura" />
       <input formControlName="grandTotal" type="number" placeholder="Total" />
     </form>
   `

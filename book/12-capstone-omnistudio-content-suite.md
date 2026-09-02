@@ -1,15 +1,15 @@
-# Chapter 12: Capstone Project 2 — OmniStudio: Multimodal Content Creation Suite
+# Capítulo 12: Proyecto Final 2 — OmniStudio: Suite multimodal de creación de contenidos
 
-## Project Overview
-OmniStudio is a high-performance content creation and publishing workspace that turns ideas into rich, multimodal campaigns using coordinated Gemini AI agents.
+## Descripción general del proyecto
+OmniStudio es un espacio de trabajo de alto rendimiento para la creación y publicación de contenidos que transforma ideas en campañas multimodales enriquecidas mediante agentes de IA coordinados de Gemini.
 
 ---
 
-## Architecture & Workflows
-1. **Multi-Agent Editorial Pipeline**:
-   - **Strategist Agent**: Analyzes target audience and generates content blueprints.
-   - **Copywriter Agent**: Writes long-form articles, social copy, and email newsletters.
-   - **Visual Art Director Agent**: Formulates image prompts, analyzes uploaded brand assets, and suggests visual layouts.
-   - **Quality Critic Agent**: Evaluates brand tone, SEO compliance, and readability.
-2. **Live Angular Preview & Rich Editor**: Real-time markdown rendering, syntax highlighting, and export capabilities (HTML, Markdown, JSON).
-3. **Multimodal Asset Library**: Store, inspect, and caption visual assets using Gemini Vision.
+## Arquitectura y flujos de trabajo
+1. **Canal editorial multiagente**:
+   - **Agente Estratega**: Analiza la audiencia objetivo y genera esquemas de contenido.
+   - **Agente Redactor**: Redacta artículos extensos, textos para redes sociales y boletines informativos por correo electrónico.
+   - **Agente Director de Arte Visual**: Formula prompts para imágenes, analiza recursos de marca subidos y sugiere disposiciones visuales.
+   - **Agente Crítico de Calidad**: Evalúa el tono de marca, el cumplimiento de SEO y la legibilidad.
+2. **Editor avanzado y vista previa en vivo en Angular**: Renderizado de markdown en tiempo real, resaltado de sintaxis y capacidades de exportación (HTML, Markdown, JSON).
+3. **Biblioteca de recursos multimodales**: Almacena, inspecciona y genera leyendas para recursos visuales utilizando Gemini Vision.
